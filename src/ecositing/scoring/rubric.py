@@ -257,20 +257,39 @@ def score_site_audit(
             f"{protected_areas.nearest_distance_km:.2f} km from {protected_areas.nearest_name}."
         )
 
-    data_gaps = [
-        "Cooling architecture & peak daily water demand (MGD) not disclosed — ask whether closed-loop/air cooling will be required instead of evaporative potable water cooling.",
-        "Backup diesel generator bank size (MW) and permitted annual NOx/PM2.5/noise (dBA) limits not yet linked from NC DEQ air permit filings (Phase 2 PDF Watchdog).",
-        "On-site seasonal wetland & rare-plant biological survey needed (post-Sackett isolated pocosins and ephemeral amphibian wetlands may be omitted from federal jurisdiction).",
-        "Stormwater thermal discharge and Lower Cape Fear / Waccamaw blackwater runoff controls should be verified prior to site clearing.",
-    ]
+    is_industrial_or_dc = any(
+        tok in (site.site_type or "").lower()
+        for tok in ("datacenter", "data_center", "industrial", "utility")
+    )
 
-    mitigation_levers = [
-        "Require closed-loop or air-cooled heat rejection (eliminating 80–95% of evaporative freshwater consumption) or reclaimed non-potable water.",
-        "Prioritize already-disturbed industrial/brownfield parcels over intact longleaf pine savannas, pocosins, or wildlife corridors — avoid wetland filling rather than relying solely on off-site mitigation credits.",
-        "Mandate >=100–300 ft native vegetated riparian buffers, dark-sky outdoor lighting, and acoustic baffling (<55 dBA at property line) to protect nocturnal wildlife and avian breeding.",
-        "Require verifiable additionality for 24/7 carbon-free electricity procurement (Duke Energy Clean Energy programs / new solar + storage) and Tier 4 Final or battery-hybrid backup power instead of high-emission diesel generators.",
-        "Establish a pre-construction baseline biodiversity survey (iNaturalist BioBlitz + BirdNET acoustic monitoring) with public annual reporting.",
-    ]
+    if is_industrial_or_dc:
+        data_gaps = [
+            "Cooling architecture & peak daily water demand (MGD) not disclosed — ask whether closed-loop/air cooling will be required instead of evaporative potable water cooling.",
+            "Backup diesel generator bank size (MW) and permitted annual NOx/PM2.5/noise (dBA) limits not yet linked from NC DEQ air permit filings.",
+            "On-site seasonal wetland & rare-plant biological survey needed (post-Sackett isolated pocosins and ephemeral amphibian wetlands may be omitted from federal jurisdiction).",
+            "Stormwater thermal discharge and downstream blackwater runoff controls should be verified prior to site clearing.",
+        ]
+        mitigation_levers = [
+            "Require closed-loop or air-cooled heat rejection (eliminating 80–95% of evaporative freshwater consumption) or reclaimed non-potable water.",
+            "Prioritize already-disturbed industrial/brownfield parcels over intact longleaf pine savannas, pocosins, or wildlife corridors — avoid wetland filling rather than relying solely on off-site mitigation credits.",
+            "Mandate >=100–300 ft native vegetated riparian buffers, dark-sky outdoor lighting, and acoustic baffling (<55 dBA at property line) to protect nocturnal wildlife and avian breeding.",
+            "Require verifiable additionality for 24/7 carbon-free electricity procurement (Duke Energy Clean Energy programs / new solar + storage) and Tier 4 Final or battery-hybrid backup power instead of high-emission diesel generators.",
+            "Establish a pre-construction baseline biodiversity survey (iNaturalist BioBlitz + BirdNET acoustic monitoring) with public annual reporting.",
+        ]
+    else:
+        data_gaps = [
+            "Exact Clean Water Act Section 404/401 wetland fill acreage AND isolated non-jurisdictional pocosin/ephemeral wetland impacts (post-Sackett) should be disclosed prior to approval.",
+            "Post-development impervious surface runoff, 100-year/500-year flood-fringe drainage capacity, and downstream coastal water quality modeling should be published for public review.",
+            "On-site seasonal biological survey for rare coastal-plain flora and fauna (longleaf savanna species, amphibians, nesting birds) is needed before clearing.",
+            "Permanent conservation corridor setbacks and hydrologic buffering adjacent to neighboring land-trust easements or protected areas should be explicitly conditioned.",
+        ]
+        mitigation_levers = [
+            "Require full avoidance of mapped wetlands and isolated pocosins rather than filling wetlands and relying on off-site mitigation credits.",
+            "Mandate >=100–300 ft native vegetated riparian buffers and permanent wildlife corridor connectivity to neighboring protected lands and land-trust easements.",
+            "Require low-impact development (LID) stormwater controls (permeable surfaces, native bioswales, zero net increase in peak stormwater runoff) to protect downstream rivers and estuaries.",
+            "Require dark-sky outdoor lighting and native coastal-plain landscaping (longleaf pine / native pollinator flora) instead of turfgrass and invasive ornamentals.",
+            "Establish a pre-construction baseline biodiversity survey (iNaturalist BioBlitz + acoustic monitoring) with public reporting.",
+        ]
 
     return EcologicalScore(
         total_score=total_score,

@@ -20,6 +20,16 @@ NC_ONEMAP_PARCELS_URL = (
 USER_AGENT = "EcoSiting/0.1.0 (open-source public-interest environmental atlas)"
 
 
+def normalize_nc_county(county: str) -> str:
+    """Normalize 'Brunswick County, North Carolina' -> 'Brunswick' for NC OneMap queries."""
+    cleaned = county.strip()
+    if "," in cleaned:
+        cleaned = cleaned.split(",", 1)[0].strip()
+    if cleaned.lower().endswith(" county"):
+        cleaned = cleaned[:-7].strip()
+    return cleaned
+
+
 def fetch_nc_parcel_site(
     county: str,
     parcel_ids: list[str],
@@ -33,7 +43,8 @@ def fetch_nc_parcel_site(
     if not cleaned_ids:
         raise ValueError("At least one parcel ID must be provided.")
 
-    safe_county = county.strip().replace("'", "''")
+    norm_county = normalize_nc_county(county)
+    safe_county = norm_county.replace("'", "''")
     id_clauses = " OR ".join(f"parno='{p.replace(chr(39), chr(39) * 2)}'" for p in cleaned_ids)
     where = f"cntyname='{safe_county}' AND ({id_clauses})"
     cache_params = {"county": safe_county.lower(), "parcels": sorted(cleaned_ids)}

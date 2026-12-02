@@ -27,6 +27,13 @@ scoring:
     protected_lands: 20
     air_permits_grid: 20
 
+ai:
+  provider: "ollama"
+  model: "qwen2.5:7b"
+  ollama_host: "http://127.0.0.1:11434"
+  max_pages_to_analyze: 12
+  temperature: 0.1
+
 priority_species:
   - scientific_name: "Dionaea muscipula"
     common_name: "Venus Flytrap"

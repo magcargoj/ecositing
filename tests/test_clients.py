@@ -316,7 +316,7 @@ def test_nc_onemap_parcel_lookup(tmp_path) -> None:
     )
     cache = ResponseCache(tmp_path / "cache.sqlite")
     site = fetch_nc_parcel_site(
-        county="Brunswick",
+        county="Brunswick County, North Carolina",
         parcel_ids=["22700001"],
         name="PD-184 Test",
         cache=cache,

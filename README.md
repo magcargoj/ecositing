@@ -48,6 +48,25 @@ ecositing audit-point \
   --config configs/brunswick_nc.yaml
 ```
 
+## Phase 2: Local-First AI Permit Watchdog (Zero Cloud AI via Ollama)
+
+Parse county zoning packets, Planned Development filings, or NC DEQ public notices **100% locally on your own computer** (zero cloud data center water/carbon) and automatically generate a citation-backed **Written Public Comment Letter** and **2-Minute Spoken Hearing Script**:
+
+```bash
+# 1. Install Ollama locally and pull a fast open model
+brew install ollama
+brew services start ollama
+ollama pull qwen2.5:7b
+
+# 2. Install optional AI extras
+pip install -e ".[dev,ai]"
+
+# 3. Inspect any zoning/permit PDF (auto-fetches NC OneMap parcel polygon + federal ecology!)
+ecositing inspect-permit examples/sample_brunswick_pd184_notice.txt --config configs/brunswick_nc.yaml
+```
+
+Generated packets are saved to `dist/permits/<project>_hearing_packet.md` with exact `[Page N]` citations and CodeCarbon energy/CO₂e/water self-auditing.
+
 ## Built-In GitHub Automation
 - **Automated Testing (`.github/workflows/ci.yml`)**: Runs the full `pytest` suite on every push and pull request.
 - **Weekly Automated Atlas Refresh & GitHub Pages Deploy (`.github/workflows/publish-atlas.yml`)**: Refreshes ecological/regulatory data every Monday morning (and on push to `main` or manual trigger) and deploys the static interactive Leaflet atlas + Markdown dossiers to GitHub Pages for free.

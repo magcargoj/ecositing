@@ -47,10 +47,19 @@ class RegionSettings(BaseModel):
     grid_water_liters_per_kwh: float = 2.1
 
 
+class AIConfig(BaseModel):
+    provider: str = "ollama"
+    model: str = "qwen2.5:7b"
+    ollama_host: str = "http://127.0.0.1:11434"
+    max_pages_to_analyze: int = 12
+    temperature: float = 0.1
+
+
 class AppConfig(BaseModel):
     region: RegionSettings
     sources: SourcesConfig = Field(default_factory=SourcesConfig)
     scoring: ScoringConfig = Field(default_factory=ScoringConfig)
+    ai: AIConfig = Field(default_factory=AIConfig)
     priority_species: list[PrioritySpeciesConfig] = Field(default_factory=list)
 
 
@@ -202,5 +211,52 @@ class CarbonFootprint(BaseModel):
     egrid_subregion: str = "SRVC"
     tracker_mode: str = "codecarbon_offline"
     recorded_at: str = Field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
+
+
+class CitedFact(BaseModel):
+    value: str | float | int | None = None
+    page: int | None = None
+    quote: str = ""
+
+
+class PermitExtraction(BaseModel):
+    source_file: str
+    total_pages: int = 0
+    pages_analyzed: list[int] = Field(default_factory=list)
+    project_name: str = "Unnamed Proposal"
+    docket_or_permit_id: str | None = None
+    applicant: str | None = None
+    county: str | None = None
+    parcel_ids: list[str] = Field(default_factory=list)
+    hearing_or_deadline: CitedFact = Field(default_factory=CitedFact)
+    total_acres: CitedFact = Field(default_factory=CitedFact)
+    wetland_acres_total: CitedFact = Field(default_factory=CitedFact)
+    wetland_fill_acres: CitedFact = Field(default_factory=CitedFact)
+    proposed_load_mw: CitedFact = Field(default_factory=CitedFact)
+    cooling_system_type: CitedFact = Field(default_factory=CitedFact)
+    estimated_water_mgd: CitedFact = Field(default_factory=CitedFact)
+    backup_diesel_generators: CitedFact = Field(default_factory=CitedFact)
+    air_emissions_summary: CitedFact = Field(default_factory=CitedFact)
+    stormwater_and_buffer_notes: CitedFact = Field(default_factory=CitedFact)
+    noise_and_lighting_notes: CitedFact = Field(default_factory=CitedFact)
+    ecological_red_flags: list[str] = Field(default_factory=list)
+    missing_disclosures: list[str] = Field(default_factory=list)
+    model_used: str = "ollama/qwen2.5:7b"
+    extracted_at: str = Field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat()
+    )
+
+
+class PublicCommentBrief(BaseModel):
+    project_name: str
+    recipient_body: str
+    written_comment_markdown: str
+    spoken_script_2min: str
+    word_count_spoken: int = 0
+    estimated_speaking_seconds: int = 0
+    model_used: str = "ollama/qwen2.5:7b"
+    generated_at: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
