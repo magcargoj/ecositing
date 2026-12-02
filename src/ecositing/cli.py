@@ -238,6 +238,11 @@ def inspect_permit(
         ...,
         help="Path to a county zoning PDF, Planned Development packet, or NC DEQ public notice (.pdf/.txt/.md).",
     ),
+    case: str | None = typer.Option(
+        None,
+        "--case",
+        help="Optional case/docket ID (e.g., SS-293, PD-184, Z-947CZ) to isolate a single item in a multi-case agenda PDF.",
+    ),
     recipient: str = typer.Option(
         "Brunswick County Board of Commissioners & Planning Board",
         "--recipient",
@@ -299,7 +304,7 @@ def inspect_permit(
         egrid_subregion=config.region.egrid_subregion,
         grid_water_liters_per_kwh=config.region.grid_water_liters_per_kwh,
     ) as footprint:
-        extraction = extract_permit_facts(document_path, ai_cfg)
+        extraction = extract_permit_facts(document_path, ai_cfg, case_query=case)
         console.print(
             f"  ✓ Extracted [bold]{extraction.project_name}[/bold] "
             f"(analyzed {len(extraction.pages_analyzed)}/{extraction.total_pages} high-signal pages; "

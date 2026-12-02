@@ -110,6 +110,41 @@ def load_document_pages(path: str | Path) -> list[PageChunk]:
     return pages
 
 
+def filter_pages_by_case(pages: list[PageChunk], case_query: str) -> list[PageChunk]:
+    """Focus a multi-case county agenda packet on pages matching a specific case/docket ID."""
+    q = case_query.strip().lower()
+    if not q:
+        return pages
+
+    def _is_mailing_list(text: str) -> bool:
+        low = text.lower()
+        return "name 1" in low and "name 2" in low and "address" in low
+
+    def _starts_new_item(text: str) -> bool:
+        head = text[:260].lower()
+        return "action agenda item" in head or "conditional rezoning staff report" in head
+
+    matching_indices = [
+        idx for idx, p in enumerate(pages)
+        if q in p.text.lower() and p.page_num > 1 and not _is_mailing_list(p.text)
+    ]
+    if not matching_indices:
+        matching_indices = [idx for idx, p in enumerate(pages) if q in p.text.lower()]
+    if not matching_indices:
+        return pages
+
+    selected_idx: set[int] = set()
+    for idx in matching_indices:
+        selected_idx.add(idx)
+        # Include immediate continuation page unless it starts a new agenda item or mailing list
+        if idx + 1 < len(pages):
+            nxt = pages[idx + 1]
+            if not _is_mailing_list(nxt.text) and (q in nxt.text.lower() or not _starts_new_item(nxt.text)):
+                selected_idx.add(idx + 1)
+
+    return [pages[i] for i in sorted(selected_idx)]
+
+
 def select_high_signal_pages(pages: list[PageChunk], max_pages: int = 12) -> list[PageChunk]:
     """Frugally select cover page + highest ecological/permitting signal pages in reading order."""
     if len(pages) <= max_pages:

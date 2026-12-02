@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from ecositing.ai.pdf_reader import (
     extract_candidate_parcel_ids,
+    filter_pages_by_case,
     format_pages_for_prompt,
     load_document_pages,
     select_high_signal_pages,
@@ -18,26 +19,26 @@ from ecositing.models import AIConfig, CitedFact, PermitExtraction
 
 
 class _ExtractionPayload(BaseModel):
-    """Structured JSON schema enforced by Ollama's native structured output mode."""
+    """Structured JSON schema validated after local Ollama JSON output."""
 
-    project_name: str
-    docket_or_permit_id: str | None
-    applicant: str | None
-    county: str | None
-    parcel_ids: list[str]
-    hearing_or_deadline: CitedFact
-    total_acres: CitedFact
-    wetland_acres_total: CitedFact
-    wetland_fill_acres: CitedFact
-    proposed_load_mw: CitedFact
-    cooling_system_type: CitedFact
-    estimated_water_mgd: CitedFact
-    backup_diesel_generators: CitedFact
-    air_emissions_summary: CitedFact
-    stormwater_and_buffer_notes: CitedFact
-    noise_and_lighting_notes: CitedFact
-    ecological_red_flags: list[str]
-    missing_disclosures: list[str]
+    project_name: str = "Unnamed Proposal"
+    docket_or_permit_id: str | None = None
+    applicant: str | None = None
+    county: str | None = None
+    parcel_ids: list[str] = Field(default_factory=list)
+    hearing_or_deadline: CitedFact = Field(default_factory=CitedFact)
+    total_acres: CitedFact = Field(default_factory=CitedFact)
+    wetland_acres_total: CitedFact = Field(default_factory=CitedFact)
+    wetland_fill_acres: CitedFact = Field(default_factory=CitedFact)
+    proposed_load_mw: CitedFact = Field(default_factory=CitedFact)
+    cooling_system_type: CitedFact = Field(default_factory=CitedFact)
+    estimated_water_mgd: CitedFact = Field(default_factory=CitedFact)
+    backup_diesel_generators: CitedFact = Field(default_factory=CitedFact)
+    air_emissions_summary: CitedFact = Field(default_factory=CitedFact)
+    stormwater_and_buffer_notes: CitedFact = Field(default_factory=CitedFact)
+    noise_and_lighting_notes: CitedFact = Field(default_factory=CitedFact)
+    ecological_red_flags: list[str] = Field(default_factory=list)
+    missing_disclosures: list[str] = Field(default_factory=list)
 
 
 def _clean_fact(fact: CitedFact) -> CitedFact:
@@ -58,22 +59,43 @@ STRICT ANTI-HALLUCINATION RULES:
 2. For every non-null field, you MUST provide the exact integer `page` number from `[Page N]` and a short verbatim `quote` (<= 25 words) proving it.
 3. If a relevant environmental spec is NOT disclosed in the excerpts, set its `value` to null and add a concise question to `missing_disclosures`. Only flag missing cooling-water or backup-diesel disclosures if the filing is a data center, power plant, or industrial facility (for residential/commercial developments, focus missing disclosures on wetland delineation/fill, stormwater/flooding, riparian buffers, and wildlife surveys).
 4. Populate `ecological_red_flags` with specific concrete risks explicitly supported by the text (always include `[Page N]` in each bullet).
-5. Return strictly valid JSON matching the requested schema."""
+5. Return ONLY a single valid JSON object with these exact keys:
+{
+  "project_name": "string",
+  "docket_or_permit_id": "string or null",
+  "applicant": "string or null",
+  "county": "string or null",
+  "parcel_ids": ["string"],
+  "hearing_or_deadline": {"value": "string or null", "page": 1, "quote": "short quote"},
+  "total_acres": {"value": 80.18, "page": 22, "quote": "short quote"},
+  "wetland_acres_total": {"value": null, "page": null, "quote": ""},
+  "wetland_fill_acres": {"value": null, "page": null, "quote": ""},
+  "proposed_load_mw": {"value": null, "page": null, "quote": ""},
+  "cooling_system_type": {"value": null, "page": null, "quote": ""},
+  "estimated_water_mgd": {"value": null, "page": null, "quote": ""},
+  "backup_diesel_generators": {"value": null, "page": null, "quote": ""},
+  "air_emissions_summary": {"value": null, "page": null, "quote": ""},
+  "stormwater_and_buffer_notes": {"value": "string or null", "page": null, "quote": ""},
+  "noise_and_lighting_notes": {"value": null, "page": null, "quote": ""},
+  "ecological_red_flags": ["string with [Page N]"],
+  "missing_disclosures": ["string"]
+}"""
 
 
 def _call_ollama_json(
     system_prompt: str,
     user_prompt: str,
-    schema: dict,
+    schema: dict | None,
     ai_config: AIConfig,
     client: httpx.Client | None = None,
+    enforce_schema: bool = False,
 ) -> dict:
     url = f"{ai_config.ollama_host.rstrip('/')}/api/chat"
     body = {
         "model": ai_config.model,
         "stream": False,
-        "format": schema,
-        "options": {"temperature": ai_config.temperature},
+        "format": schema if (enforce_schema and schema) else "json",
+        "options": {"temperature": ai_config.temperature, "num_ctx": 8192},
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -100,6 +122,7 @@ def _call_ollama_json(
 def extract_permit_facts(
     document_path: str | Path,
     ai_config: AIConfig,
+    case_query: str | None = None,
     client: httpx.Client | None = None,
 ) -> PermitExtraction:
     """Extract cited ecological & technical permit specs from a PDF/text filing via local Ollama."""
@@ -108,10 +131,13 @@ def extract_permit_facts(
     if not all_pages:
         raise ValueError(f"No readable text found in document: {doc_path}")
 
-    selected_pages = select_high_signal_pages(all_pages, max_pages=ai_config.max_pages_to_analyze)
-    regex_parcels = extract_candidate_parcel_ids(all_pages)
+    scoped_pages = filter_pages_by_case(all_pages, case_query) if case_query else all_pages
+    selected_pages = select_high_signal_pages(scoped_pages, max_pages=ai_config.max_pages_to_analyze)
+    regex_parcels = extract_candidate_parcel_ids(selected_pages)
+    case_note = f"Target docket/case filter: {case_query}\n" if case_query else ""
     prompt_body = (
         f"Document filename: {doc_path.name}\n"
+        f"{case_note}"
         f"Total pages: {len(all_pages)} (showing {len(selected_pages)} highest-signal pages).\n\n"
         f"{format_pages_for_prompt(selected_pages)}"
     )

@@ -31,10 +31,11 @@ STRICT RULES:
 2. Adopt a calm, constructive, evidence-first tone—commissioners respond best to respectful residents citing exact acreage, watersheds, species records, and practical mitigation conditions rather than partisan rhetoric.
 3. Tailor conditions strictly to the actual project type: for residential/commercial Planned Developments focus on wetland avoidance, stormwater/flooding, riparian buffers, land-trust corridor connectivity, and threatened species; only reference cooling towers or backup diesel generators if the filing is a data center or industrial facility.
 4. Do NOT wrap output text in triple-backtick code fences.
-5. Produce TWO plain-text/Markdown fields:
-   - `written_comment_markdown`: A structured formal public comment letter (450–700 words) with clear sections: Purpose, Key Ecological & Permit Findings (with `[Page N]` and USGS/USFWS/GBIF/PAD-US citations), Unanswered Questions / Data Gaps, and Specific Recommended Conditions.
-   - `spoken_script_2min`: A clear, natural, human-sounding spoken script timed strictly to ~2 minutes (240–290 words) ready to read aloud at a county hearing microphone (say "I am speaking" rather than "I am writing").
-6. Return strictly valid JSON matching the schema."""
+5. Return ONLY a single valid JSON object with these two exact keys:
+{
+  "written_comment_markdown": "Structured formal public comment letter (450–700 words) with Purpose, Key Ecological & Permit Findings ([Page N] + USGS/USFWS/GBIF/PAD-US citations), Unanswered Questions / Data Gaps, and Specific Recommended Conditions.",
+  "spoken_script_2min": "Natural spoken script timed strictly to ~2 minutes (240–290 words) ready to read aloud at a county hearing microphone (say 'I am speaking' rather than 'I am writing')."
+}"""
 
 
 def _strip_code_fences(text: str) -> str:
@@ -179,6 +180,7 @@ def generate_public_comment_brief(
         schema=_BriefPayload.model_json_schema(),
         ai_config=ai_config,
         client=client,
+        enforce_schema=True,
     )
     payload = _BriefPayload.model_validate(raw)
     written_clean = _strip_code_fences(payload.written_comment_markdown)
