@@ -1,0 +1,82 @@
+region:
+  id: "brunswick_nc"
+  name: "Brunswick County, NC"
+  description: "Coastal Plain biodiversity hotspot (Green Swamp, longleaf pine savannas, pocosin wetlands, Lower Cape Fear & Waccamaw watersheds) experiencing rapid growth and industrial expansion."
+  # [min_lon, min_lat, max_lon, max_lat]
+  bbox: [-78.66, 33.84, -77.93, 34.43]
+  center: [34.12, -78.26]
+  default_zoom: 10
+  analysis_buffer_km: 3.0
+  proximity_buffer_km: 5.0
+  downstream_trace_km: 15.0
+  egrid_subregion: "SRVC"
+  # Regional thermoelectric + grid electricity water consumption factor (L / kWh)
+  # NC SRVC nuclear/gas/coal mix averages ~2.1 L/kWh consumed (USGS/NREL reference)
+  grid_water_liters_per_kwh: 2.1
+
+sources:
+  osm_overpass: true
+  epa_echo: true
+  custom_sites_file: "data/brunswick_sites.geojson"
+  cache_ttl_days: 7
+
+scoring:
+  weights:
+    hydrology_wetlands: 30
+    biodiversity_endemics: 30
+    protected_lands: 20
+    air_permits_grid: 20
+
+priority_species:
+  - scientific_name: "Dionaea muscipula"
+    common_name: "Venus Flytrap"
+    status: "IUCN Vulnerable / NC Special Concern (Endemic Epicenter)"
+    habitat: "Wet longleaf pine savannas & pocosin ecotones"
+  - scientific_name: "Dryobates borealis"
+    common_name: "Red-cockaded Woodpecker"
+    status: "Federally Threatened / Endangered"
+    habitat: "Mature open longleaf pine forests"
+  - scientific_name: "Sarracenia flava"
+    common_name: "Yellow Pitcher Plant"
+    status: "Coastal Plain Wetland Indicator"
+    habitat: "Acidic wet savannas & seepage bogs"
+  - scientific_name: "Sarracenia purpurea"
+    common_name: "Purple Pitcher Plant"
+    status: "Coastal Plain Wetland Indicator"
+    habitat: "Sphagnum bogs & pocosin margins"
+  - scientific_name: "Sarracenia rubra"
+    common_name: "Sweet Pitcher Plant"
+    status: "Regional Rare Carnivorous Flora"
+    habitat: "Pocosin ecotones & streamhead seeps"
+  - scientific_name: "Lithobates capito"
+    common_name: "Carolina Gopher Frog"
+    status: "NC Threatened / Federal Petitioned"
+    habitat: "Longleaf pine uplands & isolated ephemeral wetlands"
+  - scientific_name: "Acipenser oxyrinchus"
+    common_name: "Atlantic Sturgeon"
+    status: "Federally Endangered"
+    habitat: "Cape Fear River estuary & spawning corridors"
+  - scientific_name: "Acipenser brevirostrum"
+    common_name: "Shortnose Sturgeon"
+    status: "Federally Endangered"
+    habitat: "Lower Cape Fear River & tidal blackwater"
+  - scientific_name: "Caretta caretta"
+    common_name: "Loggerhead Sea Turtle"
+    status: "Federally Threatened"
+    habitat: "Brunswick barrier islands & coastal waters"
+  - scientific_name: "Charadrius melodus"
+    common_name: "Piping Plover"
+    status: "Federally Threatened"
+    habitat: "Coastal inlets & barrier island flats"
+  - scientific_name: "Callophrys hesseli"
+    common_name: "Hessel's Hairstreak"
+    status: "NC Significantly Rare"
+    habitat: "Atlantic white cedar swamps"
+  - scientific_name: "Pinus palustris"
+    common_name: "Longleaf Pine"
+    status: "IUCN Endangered Keystone Species"
+    habitat: "Fire-maintained coastal plain pine savannas"
+  - scientific_name: "Alligator mississippiensis"
+    common_name: "American Alligator"
+    status: "Federally Threatened (Similarity of Appearance)"
+    habitat: "Blackwater rivers, Carolina bays & wetlands"

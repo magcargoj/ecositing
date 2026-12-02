@@ -1,0 +1,355 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "pd-161-green-hill-winnabow",
+        "name": "PD-161: Green Hill Planned Development (Winnabow / US-17)",
+        "site_type": "proposed_planned_development",
+        "status": "litigation_disputed",
+        "operator": "HIC Land LLC / CLD Engineering",
+        "reported_acres": 784.6,
+        "notes": "Real Brunswick County proposal (PD-161): 784.6 acres along Green Hill Rd NE & US-17 near Winnabow (~200 acres wetlands, 1,340 proposed homes). Denied twice by Planning Board over flooding/wetlands; active Superior Court dispute."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.141,
+          34.156
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "pd-184-sunset-beach-tract",
+        "name": "PD-184: Sunset Beach Development Tract (Seaside Rd / NC-904)",
+        "site_type": "proposed_planned_development",
+        "status": "public_hearing",
+        "operator": "RealStar Acquisitions, LLC (Parcels 22700001 & 2270000901)",
+        "reported_acres": 565.7,
+        "notes": "Real Brunswick County Planning Board proposal (PD-184): ~565.7 acres off Seaside Road SW (NC-904) proposing 1,460 single-family + 300 multi-family units (1,760 total). Exact parcel boundary pulled live from NC OneMap."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.50134462053258,
+              33.92535121815026
+            ],
+            [
+              -78.50098320428599,
+              33.92476792253493
+            ],
+            [
+              -78.50160366670059,
+              33.924593475752
+            ],
+            [
+              -78.50134731202742,
+              33.92418782396666
+            ],
+            [
+              -78.49866504658084,
+              33.92234785861673
+            ],
+            [
+              -78.50679095134142,
+              33.920651603207304
+            ],
+            [
+              -78.50995762574469,
+              33.9228971835353
+            ],
+            [
+              -78.51138136680596,
+              33.9258513949836
+            ],
+            [
+              -78.51069270676142,
+              33.9281866282124
+            ],
+            [
+              -78.51166482428926,
+              33.9288854107513
+            ],
+            [
+              -78.512566131528,
+              33.92797731259969
+            ],
+            [
+              -78.51430670334483,
+              33.927607358081424
+            ],
+            [
+              -78.51509235654532,
+              33.92928669223682
+            ],
+            [
+              -78.51674845376282,
+              33.9269522803535
+            ],
+            [
+              -78.52303848021845,
+              33.927465027480224
+            ],
+            [
+              -78.52429402140717,
+              33.92644330770617
+            ],
+            [
+              -78.52492497310264,
+              33.92730227754693
+            ],
+            [
+              -78.52399114904844,
+              33.928206111741964
+            ],
+            [
+              -78.52238537409059,
+              33.92847783009412
+            ],
+            [
+              -78.52106437793988,
+              33.929032714405636
+            ],
+            [
+              -78.52029202074351,
+              33.92997629601333
+            ],
+            [
+              -78.5188812326053,
+              33.93071692466362
+            ],
+            [
+              -78.52238432016075,
+              33.93186329692043
+            ],
+            [
+              -78.52450814945527,
+              33.933334024921855
+            ],
+            [
+              -78.52589858335553,
+              33.933157692058806
+            ],
+            [
+              -78.52502718572414,
+              33.933992694212684
+            ],
+            [
+              -78.5203131342774,
+              33.93486719387394
+            ],
+            [
+              -78.52432292709742,
+              33.94283279559677
+            ],
+            [
+              -78.52198589894451,
+              33.94315970875647
+            ],
+            [
+              -78.51793815644614,
+              33.935658100287185
+            ],
+            [
+              -78.51668899752565,
+              33.935747677959995
+            ],
+            [
+              -78.5155316937272,
+              33.93552698309768
+            ],
+            [
+              -78.51480027671371,
+              33.93602594313058
+            ],
+            [
+              -78.51372824478808,
+              33.93619941066259
+            ],
+            [
+              -78.51248238753209,
+              33.93747310149799
+            ],
+            [
+              -78.51222596275011,
+              33.93727965905841
+            ],
+            [
+              -78.51212467358266,
+              33.93602596881413
+            ],
+            [
+              -78.51006755040895,
+              33.937574653399274
+            ],
+            [
+              -78.50875984661936,
+              33.93652581107086
+            ],
+            [
+              -78.50998398369893,
+              33.93449477584502
+            ],
+            [
+              -78.50824417875168,
+              33.931933510501224
+            ],
+            [
+              -78.50670796523835,
+              33.933277695273816
+            ],
+            [
+              -78.50270785188576,
+              33.93546681779548
+            ],
+            [
+              -78.50263419894425,
+              33.934241539740796
+            ],
+            [
+              -78.5013785314563,
+              33.93467225299704
+            ],
+            [
+              -78.50133582240218,
+              33.93407677700368
+            ],
+            [
+              -78.50253857486408,
+              33.93389182402357
+            ],
+            [
+              -78.50241331975407,
+              33.933474300499576
+            ],
+            [
+              -78.50393408357647,
+              33.93296287079088
+            ],
+            [
+              -78.5043773092593,
+              33.93250146539922
+            ],
+            [
+              -78.50435018233453,
+              33.93196869614313
+            ],
+            [
+              -78.5036204949551,
+              33.93123944102178
+            ],
+            [
+              -78.50413530787303,
+              33.9309835151176
+            ],
+            [
+              -78.50373618679538,
+              33.930349426103376
+            ],
+            [
+              -78.50462820298655,
+              33.92992241214847
+            ],
+            [
+              -78.50263814779264,
+              33.92640997335753
+            ],
+            [
+              -78.50013916696199,
+              33.92695939981868
+            ],
+            [
+              -78.49966376064648,
+              33.925843084709506
+            ],
+            [
+              -78.50134462053258,
+              33.92535121815026
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "mairp-northwest-nc",
+        "name": "Mid-Atlantic Industrial Rail Park (MAIRP)",
+        "site_type": "industrial_megasite",
+        "status": "under_development",
+        "operator": "Brunswick County BID / CSX Select Site",
+        "reported_acres": 1100.0,
+        "notes": "1,100-acre certified heavy industrial megasite along US 74/76 near Northwest, NC; undergoing wetland mitigation, clearing, rail buildout, and 1M-gallon elevated water tank expansion."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.3371,
+          34.3037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "ilp-sandy-creek-nc",
+        "name": "International Logistics Park of North Carolina",
+        "site_type": "industrial_megasite",
+        "status": "under_development",
+        "operator": "ILP / Brunswick Industrial Corridor",
+        "reported_acres": 1040.0,
+        "notes": "1,040-acre certified industrial/logistics megasite along US 74/76 in northern Brunswick County near Sandy Creek / Leland corridor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.1881,
+          34.3011
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "leland-industrial-park-nc",
+        "name": "Leland Industrial & Innovation Park",
+        "site_type": "industrial_park",
+        "status": "operational",
+        "operator": "Brunswick County / Town of Leland",
+        "reported_acres": 250.0,
+        "notes": "Active industrial and flex-tech park off Industrial Blvd NE near US 74/76 and I-140 in the rapidly expanding Leland / Lower Cape Fear corridor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.0434,
+          34.2643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "site_id": "supply-us17-greenswamp-watchpoint",
+        "name": "Supply / US-17 & NC-211 Growth Corridor (Ecological Watchpoint)",
+        "site_type": "ecological_watchpoint",
+        "status": "monitoring",
+        "operator": "Community Ecological Benchmark",
+        "reported_acres": 100.0,
+        "notes": "Benchmark watchpoint along the rapidly developing US-17 / NC-211 corridor bordering Green Swamp Preserve and Waccamaw / Lockwood Folly watersheds \u2014 illustrates ecological sensitivity if heavy water/land infrastructure were sited here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.278,
+          34.045
+        ]
+      }
+    }
+  ]
+}

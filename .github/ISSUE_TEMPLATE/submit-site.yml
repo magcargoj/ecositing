@@ -1,0 +1,53 @@
+name: Submit a Proposed Site or Parcel for Ecological Audit
+description: Suggest a proposed data center, industrial megasite, or major development parcel to add to the public ecological atlas.
+title: "[Site Submission]: "
+labels: ["site-submission", "ecological-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping protect local watersheds and biodiversity! Fill in whatever details you have—even just a parcel ID or road intersection is enough.
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Project / Site Name
+      placeholder: "e.g., PD-184 Sunset Beach Development Tract"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: site_type
+    attributes:
+      label: Site Type
+      options:
+        - proposed_datacenter
+        - existing_datacenter
+        - industrial_megasite
+        - proposed_planned_development
+        - utility_infrastructure
+        - ecological_watchpoint
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: County, State & Parcel ID(s) or Coordinates
+      description: Official county tax parcel numbers (for NC OneMap exact polygon lookup) or latitude/longitude.
+      placeholder: "Brunswick County, NC — Parcel 22700001 (or 33.930, -78.512)"
+    validations:
+      required: true
+
+  - type: input
+    id: acres
+    attributes:
+      label: Reported Acreage (optional)
+      placeholder: "e.g., 565.7"
+
+  - type: textarea
+    id: source_links
+    attributes:
+      label: Public Notice / Planning Board / DEQ Permit Links & Notes
+      description: Link to county agenda packet, NC DEQ public notice, or news article, plus any upcoming public hearing date.
+      placeholder: "Public hearing date, developer name, wetland acreage, water/cooling details..."
